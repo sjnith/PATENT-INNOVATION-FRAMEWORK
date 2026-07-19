@@ -1,0 +1,38 @@
+[
+  {
+    "patent_id": "US-2026-000001-A1",
+    "title": "Quantum-Resistant Key Exchange for Decentralized Networks",
+    "abstract": "A cryptographic method for establishing secure communication channels in decentralized networks using lattice-based cryptography, resistant to quantum computer attacks.",
+    "claims": [
+      "1. A method for quantum-resistant key exchange comprising: generating a lattice-based public-private key pair.",
+      "2. The method of claim 1, wherein the lattice is based on the Learning With Errors (LWE) problem."
+    ],
+    "technology": "Quantum Cryptography",
+    "inventor": "Alice Smith",
+    "year": 2026
+  },
+  {
+    "patent_id": "US-2026-000002-A1",
+    "title": "Self-Healing Solid State Battery Architecture",
+    "abstract": "A solid-state battery featuring a polymer-ceramic composite electrolyte capable of autonomously repairing micro-cracks induced by thermal stress.",
+    "claims": [
+      "1. A solid-state battery comprising a composite electrolyte with self-healing polymer matrix.",
+      "2. The battery of claim 1, wherein the polymer matrix activates healing upon detecting localized thermal spikes."
+    ],
+    "technology": "Energy Storage",
+    "inventor": "Bob Jones",
+    "year": 2026
+  },
+  {
+    "patent_id": "US-2026-000003-A1",
+    "title": "Multi-Agent System for Autonomous Code Generation",
+    "abstract": "A multi-agent AI system utilizing a planner, executor, and critic agent to autonomously generate, test, and deploy software code without human intervention.",
+    "claims": [
+      "1. A multi-agent framework comprising a planner agent, an executor agent, and a critic agent.",
+      "2. The framework of claim 1, wherein the critic agent evaluates the executor's output against predefined unit tests."
+    ],
+    "technology": "Artificial Intelligence",
+    "inventor": "Charlie Davis",
+    "year": 2026
+  }
+]

@@ -1,0 +1,17 @@
+fastapi[standard]>=0.109.0
+langchain>=0.1.0
+langgraph>=0.0.26
+langchain-core>=0.1.30
+chromadb>=0.4.22
+qdrant-client>=1.7.1
+sentence-transformers>=2.5.1
+pydantic>=2.6.1
+openai>=1.13.3
+python-dotenv>=1.0.1
+networkx>=3.2.1
+matplotlib>=3.8.3
+pandas>=2.2.1
+numpy>=1.26.4
+evaluate>=0.4.1
+bert-score>=0.3.13
+rouge-score>=0.1.2

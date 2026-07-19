@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patent Innovation Framework</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2035;
+            --bg-card-hover: #1f2847;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --gradient-1: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradient-2: linear-gradient(135deg, #10b981, #3b82f6);
+            --gradient-3: linear-gradient(135deg, #f59e0b, #f43f5e);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.04) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+            z-index: 0;
+            animation: bgShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-5%, -3%); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+
+        .header-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        /* Input section */
+        .input-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-section h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-section p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-generate {
+            padding: 0.8rem 2rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-generate:active {
+            transform: translateY(0);
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Pipeline visualization */
+        .pipeline-section {
+            margin-bottom: 2rem;
+        }
+
+        .pipeline-section h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pipeline-steps {
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .pipeline-step {
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+            position: relative;
+            padding: 0 0.5rem;
+        }
+
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.4s;
+        }
+
+        .step-circle.active {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .step-circle.done {
+            border-color: var(--accent-emerald);
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            animation: none;
+        }
+
+        .step-circle.error {
+            border-color: var(--accent-rose);
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-rose);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+        }
+
+        .step-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pipeline-step::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            right: -1px;
+            width: calc(100% - 44px);
+            height: 2px;
+            background: var(--border);
+            left: calc(50% + 22px);
+        }
+
+        .pipeline-step:last-child::after {
+            display: none;
+        }
+
+        /* Agent activity log */
+        .log-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .log-section h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .log-entry {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+            font-size: 0.85rem;
+            display: flex;
+            gap: 0.75rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .log-entry:last-child { border-bottom: none; }
+
+        .log-time {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+        }
+
+        .log-agent {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .log-agent.planner { color: var(--accent-blue); }
+        .log-agent.retriever { color: var(--accent-purple); }
+        .log-agent.innovator { color: var(--accent-emerald); }
+        .log-agent.critic { color: var(--accent-amber); }
+        .log-agent.system { color: var(--text-muted); }
+
+        .log-msg { color: var(--text-secondary); }
+
+        /* Results section */
+        .results-section {
+            display: none;
+        }
+
+        .results-section.visible {
+            display: block;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .result-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .result-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-text {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .claims-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .claims-list li {
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        /* Novelty Score Gauge */
+        .novelty-gauge {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+
+        .gauge-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .gauge-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .gauge-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .gauge-info {
+            flex: 1;
+        }
+
+        .gauge-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .gauge-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Similar patents */
+        .similar-patent {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .similar-patent-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .similarity-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .similarity-badge.low {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+        }
+
+        .similarity-badge.medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+
+        .similarity-badge.high {
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-rose);
+        }
+
+        /* Grid layouts */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-col { grid-template-columns: 1fr; }
+            .header h1 { font-size: 2rem; }
+            .stats-bar { gap: 1.5rem; }
+            .pipeline-steps { justify-content: flex-start; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        .hidden { display: none; }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-badge">Multi-Agent AI Research System</div>
+            <h1>Patent Innovation Framework</h1>
+            <p>An autonomous multi-agent system that retrieves prior art, identifies technology gaps, generates novel patent innovations, and evaluates their novelty — all powered by LangGraph orchestration and Hybrid RAG.</p>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="stat-patents">3</div>
+                <div class="stat-label">Patents Indexed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Active Agents</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">384</div>
+                <div class="stat-label">Vector Dimensions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="stat-generations">0</div>
+                <div class="stat-label">Innovations Generated</div>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <h2>🚀 Generate a Patent Innovation</h2>
+            <p>Enter a technology domain below. The multi-agent system will retrieve prior art, identify gaps, draft a novel patent, and evaluate its novelty autonomously.</p>
+            <div class="input-row">
+                <div class="input-group" style="flex: 2;">
+                    <label>Technology Domain / Topic</label>
+                    <input type="text" id="topicInput" placeholder="e.g., Self-Healing Solid State Batteries, Quantum Machine Learning, Edge Computing for IoT...">
+                </div>
+                <div class="input-group" style="flex: 0.5; min-width: 120px;">
+                    <label>Max Iterations</label>
+                    <select id="iterationsSelect">
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <button class="btn-generate" id="generateBtn" onclick="generatePatent()">
+                    Generate Innovation
+                </button>
+            </div>
+        </div>
+
+        <!-- Pipeline Visualization -->
+        <div class="pipeline-section">
+            <h2>⚙️ Agent Pipeline</h2>
+            <div class="pipeline-steps">
+                <div class="pipeline-step">
+                    <div class="step-circle" id="step-1">1</div>
+                    <div class="step-label">Retrieve Prior Art</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-circle" id="step-2">2</div>
+                    <div class="step-label">Analyze Gaps</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-circle" id="step-3">3</div>
+                    <div class="step-label">Draft Innovation</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-circle" id="step-4">4</div>
+                    <div class="step-label">Critic Evaluation</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-circle" id="step-5">5</div>
+                    <div class="step-label">Novelty Scoring</div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-circle" id="step-6">6</div>
+                    <div class="step-label">Final Report</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agent Activity Log -->
+        <div class="log-section" id="logSection">
+            <h3>📋 Agent Activity Log</h3>
+            <div id="logEntries">
+                <div class="log-entry">
+                    <span class="log-time">--:--:--</span>
+                    <span class="log-agent system">SYSTEM</span>
+                    <span class="log-msg">Waiting for user input...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="two-col">
+                <!-- Generated Patent -->
+                <div class="result-card">
+                    <h3>📄 Generated Patent</h3>
+                    <div style="margin-top: 1rem;">
+                        <div class="result-label">Title</div>
+                        <div class="result-text" id="resultTitle" style="font-weight: 600; font-size: 1.05rem; color: var(--text-primary); margin-bottom: 1rem;">—</div>
+
+                        <div class="result-label">Abstract</div>
+                        <div class="result-text" id="resultAbstract" style="margin-bottom: 1rem;">—</div>
+
+                        <div class="result-label">Claims</div>
+                        <ul class="claims-list" id="resultClaims">
+                            <li>—</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Novelty Analysis -->
+                <div class="result-card">
+                    <h3>🔬 Novelty Analysis</h3>
+                    <div class="novelty-gauge">
+                        <div class="gauge-circle" id="gaugeCircle" style="background: rgba(16, 185, 129, 0.15); border: 3px solid var(--accent-emerald);">
+                            <div class="gauge-value" id="gaugeValue" style="color: var(--accent-emerald);">—</div>
+                            <div class="gauge-label">Novelty</div>
+                        </div>
+                        <div class="gauge-info">
+                            <h4 id="gaugeVerdict">Awaiting Analysis</h4>
+                            <p id="gaugeExplanation">Submit a topic above to see the novelty evaluation from the Critic Agent.</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <div class="result-label">Similar Prior Art Found</div>
+                        <div id="similarPatents">
+                            <div class="similar-patent">
+                                <span class="similar-patent-title">No results yet</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Iteration Details -->
+            <div class="result-card">
+                <h3>🔄 Iteration History</h3>
+                <div id="iterationHistory" class="result-text">
+                    No iterations yet.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let generationCount = 0;
+
+        function getTimestamp() {
+            return new Date().toLocaleTimeString('en-US', { hour12: false });
+        }
+
+        function addLog(agent, agentClass, message) {
+            const logEntries = document.getElementById('logEntries');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `
+                <span class="log-time">${getTimestamp()}</span>
+                <span class="log-agent ${agentClass}">${agent}</span>
+                <span class="log-msg">${message}</span>
+            `;
+            logEntries.appendChild(entry);
+            const logSection = document.getElementById('logSection');
+            logSection.scrollTop = logSection.scrollHeight;
+        }
+
+        function setStep(stepNum, state) {
+            const el = document.getElementById(`step-${stepNum}`);
+            el.className = 'step-circle';
+            if (state) el.classList.add(state);
+        }
+
+        function resetPipeline() {
+            for (let i = 1; i <= 6; i++) setStep(i, null);
+            document.getElementById('logEntries').innerHTML = '';
+        }
+
+        async function generatePatent() {
+            const topic = document.getElementById('topicInput').value.trim();
+            if (!topic) {
+                alert('Please enter a technology domain or topic.');
+                return;
+            }
+
+            const maxIter = parseInt(document.getElementById('iterationsSelect').value);
+            const btn = document.getElementById('generateBtn');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span>Generating...';
+            resetPipeline();
+
+            // Step 1: Retrieve
+            setStep(1, 'active');
+            addLog('PLANNER', 'planner', `Received task: Generate innovation for "${topic}"`);
+            addLog('RETRIEVER', 'retriever', 'Searching Vector DB for prior art...');
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic: topic, max_iterations: maxIter })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    throw new Error(errData.detail || 'Server error');
+                }
+
+                const data = await response.json();
+
+                // Animate the pipeline steps
+                setStep(1, 'done');
+                addLog('RETRIEVER', 'retriever', `Found ${data.similar_patents.length} similar patents in database`);
+
+                await sleep(400);
+                setStep(2, 'active');
+                addLog('PLANNER', 'planner', 'Analyzing technology gaps from prior art...');
+                await sleep(500);
+                setStep(2, 'done');
+
+                setStep(3, 'active');
+                addLog('INNOVATOR', 'innovator', 'Drafting patent innovation using Chain-of-Thought reasoning...');
+                await sleep(600);
+                setStep(3, 'done');
+
+                // Show iteration history
+                let iterHtml = '';
+                for (const iter of data.iterations) {
+                    if (iter.accepted) {
+                        addLog('CRITIC', 'critic', `Iteration ${iter.iteration}: Novelty = ${iter.novelty_score.toFixed(2)} ✅ ACCEPTED`);
+                    } else {
+                        addLog('CRITIC', 'critic', `Iteration ${iter.iteration}: Novelty = ${iter.novelty_score.toFixed(2)} ❌ Rejected — "${iter.feedback}"`);
+                    }
+                    iterHtml += `<div class="similar-patent" style="margin-bottom: 0.5rem;">
+                        <span class="similar-patent-title"><strong>Iteration ${iter.iteration}</strong> — ${iter.feedback}</span>
+                        <span class="similarity-badge ${iter.accepted ? 'low' : 'high'}">${iter.novelty_score.toFixed(2)}</span>
+                    </div>`;
+                }
+
+                await sleep(400);
+                setStep(4, 'done');
+                setStep(5, 'active');
+                addLog('CRITIC', 'critic', `Final Novelty Score: ${data.novelty_score.toFixed(2)}`);
+                await sleep(500);
+                setStep(5, 'done');
+
+                setStep(6, 'active');
+                addLog('SYSTEM', 'system', 'Compiling final patent report...');
+                await sleep(300);
+                setStep(6, 'done');
+                addLog('SYSTEM', 'system', '✅ Innovation generation complete!');
+
+                // Populate results
+                document.getElementById('resultTitle').textContent = data.title;
+                document.getElementById('resultAbstract').textContent = data.abstract;
+
+                const claimsList = document.getElementById('resultClaims');
+                claimsList.innerHTML = '';
+                for (const claim of data.claims) {
+                    const li = document.createElement('li');
+                    li.textContent = claim;
+                    claimsList.appendChild(li);
+                }
+
+                // Novelty gauge
+                const score = data.novelty_score;
+                const gaugeCircle = document.getElementById('gaugeCircle');
+                const gaugeValue = document.getElementById('gaugeValue');
+                const gaugeVerdict = document.getElementById('gaugeVerdict');
+                const gaugeExplanation = document.getElementById('gaugeExplanation');
+
+                gaugeValue.textContent = score.toFixed(2);
+
+                if (score >= 0.7) {
+                    gaugeCircle.style.background = 'rgba(16, 185, 129, 0.15)';
+                    gaugeCircle.style.borderColor = 'var(--accent-emerald)';
+                    gaugeValue.style.color = 'var(--accent-emerald)';
+                    gaugeVerdict.textContent = '✅ Highly Novel';
+                    gaugeExplanation.textContent = 'The generated patent has low semantic overlap with existing prior art. It introduces genuinely novel concepts.';
+                } else if (score >= 0.4) {
+                    gaugeCircle.style.background = 'rgba(245, 158, 11, 0.15)';
+                    gaugeCircle.style.borderColor = 'var(--accent-amber)';
+                    gaugeValue.style.color = 'var(--accent-amber)';
+                    gaugeVerdict.textContent = '⚠️ Moderate Novelty';
+                    gaugeExplanation.textContent = 'Some overlap detected with existing patents. Consider refining the claims further.';
+                } else {
+                    gaugeCircle.style.background = 'rgba(244, 63, 94, 0.15)';
+                    gaugeCircle.style.borderColor = 'var(--accent-rose)';
+                    gaugeValue.style.color = 'var(--accent-rose)';
+                    gaugeVerdict.textContent = '❌ Low Novelty';
+                    gaugeExplanation.textContent = 'High overlap with existing prior art. The innovation does not pass the novelty threshold.';
+                }
+
+                // Similar patents
+                const simContainer = document.getElementById('similarPatents');
+                simContainer.innerHTML = '';
+                for (const sp of data.similar_patents) {
+                    const simScore = sp.similarity_score;
+                    let badgeClass = 'low';
+                    if (simScore > 0.7) badgeClass = 'high';
+                    else if (simScore > 0.4) badgeClass = 'medium';
+
+                    simContainer.innerHTML += `
+                        <div class="similar-patent">
+                            <span class="similar-patent-title">${sp.patent_id} — ${sp.title}</span>
+                            <span class="similarity-badge ${badgeClass}">${simScore.toFixed(4)}</span>
+                        </div>
+                    `;
+                }
+
+                // Iteration history
+                document.getElementById('iterationHistory').innerHTML = iterHtml;
+
+                // Show results
+                document.getElementById('resultsSection').classList.add('visible');
+
+                generationCount++;
+                document.getElementById('stat-generations').textContent = generationCount;
+
+            } catch (err) {
+                addLog('SYSTEM', 'system', `❌ Error: ${err.message}`);
+                for (let i = 1; i <= 6; i++) {
+                    const el = document.getElementById(`step-${i}`);
+                    if (el.classList.contains('active')) setStep(i, 'error');
+                }
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = 'Generate Innovation';
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('topicInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') generatePatent();
+        });
+    </script>
+</body>
+</html>
